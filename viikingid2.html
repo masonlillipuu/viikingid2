@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Viking Timeline</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background: radial-gradient(circle at top, #1b1b1b, #0a0a0a 70%);
+    color: #f5e6c8;
+
+    display: flex;
+    justify-content: center;
+}
+
+/* glass background glow */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(255,204,102,0.10), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(139,90,43,0.10), transparent 40%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+/* container */
+.wrapper {
+    width: 90%;
+    max-width: 800px;
+    padding: 40px 0;
+}
+
+/* title */
+h1 {
+    text-align: center;
+    color: #ffcc66;
+    margin-bottom: 40px;
+    text-shadow: 0 0 12px rgba(255,204,102,0.2);
+}
+
+/* timeline line */
+.timeline {
+    position: relative;
+    margin-left: 20px;
+    border-left: 3px solid rgba(255, 204, 102, 0.3);
+}
+
+/* item */
+.item {
+    position: relative;
+    margin: 40px 0;
+    padding-left: 30px;
+}
+
+/* dot */
+.item::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background: #ffcc66;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255,204,102,0.5);
+}
+
+/* glass card */
+.card {
+    background: rgba(20, 20, 20, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding: 18px;
+    border-radius: 14px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* hover animation */
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 0 25px rgba(255,204,102,0.15);
+}
+
+/* year */
+.year {
+    color: #ffcc66;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* scroll feel */
+.wrapper {
+    overflow-y: auto;
+    max-height: 100vh;
+    padding-right: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+
+    <div class="timeline">
+
+        <div class="item">
+            <div class="card">
+                <div class="year">793 AD</div>
+                The Viking Age begins with the raid on Lindisfarne monastery in England.
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="card">
+                <div class="year">800s</div>
+                Vikings expand across Europe using advanced longships for raids and trade.
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="card">
+                <div class="year">860 AD</div>
+                Viking explorers reach Iceland and begin permanent settlements.
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="card">
+                <div class="year">1000 AD</div>
+                Leif Erikson reaches North America (Vinland), centuries before Columbus.
+            </div>
+        </div>
+
+        <div class="item">
+            <div class="card">
+                <div class="year">1100s</div>
+                The Viking Age slowly ends as Scandinavia becomes more Christianized.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
